@@ -559,7 +559,7 @@ kbd {
   canvas {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: fill;
   }
   #hud {
     padding: 6px 8px;
