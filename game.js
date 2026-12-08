@@ -7,6 +7,7 @@ const startScreen = document.getElementById('start-screen');
 const endScreen = document.getElementById('end-screen');
 const btnStart = document.getElementById('btn-start');
 const btnRestart = document.getElementById('btn-restart');
+const btnEndMenu = document.getElementById('btn-end-menu');
 const shopScreen = document.getElementById('shop-screen');
 const btnShopStart = document.getElementById('btn-shop-start');
 const btnShopEnd = document.getElementById('btn-shop-end');
@@ -323,6 +324,10 @@ canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 btnStart.addEventListener('click', startGame);
 btnRestart.addEventListener('click', startGame);
+btnEndMenu.addEventListener('click', () => {
+  endScreen.classList.add('hidden');
+  startScreen.classList.remove('hidden');
+});
 btnShopStart.addEventListener('click', () => openShop('start'));
 btnShopEnd.addEventListener('click', () => openShop('end'));
 btnShopBack.addEventListener('click', closeShop);
