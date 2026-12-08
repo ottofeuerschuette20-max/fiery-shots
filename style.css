@@ -550,6 +550,11 @@ kbd {
 }
 
 @media (max-width: 768px) {
+  .overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 12px 0;
+  }
   .card {
     width: 92vw;
     padding: 16px;

@@ -23,10 +23,15 @@ const btnMobileFire = document.getElementById('btn-mobile-fire');
 const btnMobileReload = document.getElementById('btn-mobile-reload');
 const btnMobileWeapon = document.getElementById('btn-mobile-weapon');
 
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+let isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 let joyDx = 0;
 let joyDy = 0;
 let mobileFiring = false;
+
+window.addEventListener('touchstart', () => {
+  isTouchDevice = true;
+  if (state === 'playing') mobileControls.classList.remove('hidden');
+}, { once: true });
 
 const hudLevel = document.getElementById('hud-level');
 const hpBar = document.getElementById('hp-bar');
