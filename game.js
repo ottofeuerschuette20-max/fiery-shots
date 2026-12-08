@@ -148,12 +148,12 @@ function loadSaveData() {
     if (raw) return JSON.parse(raw);
   } catch (_) {}
   return {
-    money: 99999,
-    unlockedStage: 7,
-    hpLevel: 10,
-    speedLevel: 10,
-    damageLevel: 10,
-    ownedWeapons: ['Blaster Pulse', 'Twin Laser', 'Plasma Spread', 'Hyper Railgun', 'Bazuca'],
+    money: 0,
+    unlockedStage: 1,
+    hpLevel: 1,
+    speedLevel: 1,
+    damageLevel: 1,
+    ownedWeapons: ['Blaster Pulse', 'Twin Laser', 'Plasma Spread', 'Hyper Railgun'],
   };
 }
 
@@ -211,7 +211,7 @@ function resetGame() {
     speed: 290 + bonusSpeed,
     hp: 100 + bonusHp,
     maxHp: 100 + bonusHp,
-    level: 5,
+    level: 1,
     xp: 0,
     xpToNext: 60,
     weaponIndex: 0,
