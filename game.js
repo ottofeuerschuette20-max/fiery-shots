@@ -583,7 +583,7 @@ function spawnEnemy() {
 }
 
 function spawnBoss() {
-  const bossHp = 1400 + (selectedStage - 1) * 450;
+  const bossHp = 1400 + (selectedStage - 1) * 550;
   boss = {
     x: canvas.width / 2,
     y: -90,
@@ -591,9 +591,12 @@ function spawnBoss() {
     radius: 52,
     hp: bossHp,
     maxHp: bossHp,
-    speed: 110 + selectedStage * 10,
+    speed: 110 + selectedStage * 14,
     dir: 1,
     fireTimer: 1.0,
+    fireRate: Math.max(0.38, 0.9 - (selectedStage - 1) * 0.08),
+    bulletSpeed: 260 + (selectedStage - 1) * 28,
+    bulletDamage: 14 + (selectedStage - 1) * 3,
     phaseTimer: 0,
   };
   bossHud.classList.remove('hidden');
@@ -794,16 +797,21 @@ function update(dt) {
 
       boss.fireTimer -= dt;
       if (boss.fireTimer <= 0) {
-        boss.fireTimer = 0.85;
+        boss.fireTimer = boss.fireRate;
         const base = Math.atan2(player.y - boss.y, player.x - boss.x);
-        [-0.3, -0.15, 0, 0.15, 0.3].forEach((off) => {
+        const spreads = selectedStage >= 7
+          ? [-0.45, -0.34, -0.22, -0.11, 0, 0.11, 0.22, 0.34, 0.45]
+          : selectedStage >= 4
+            ? [-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36]
+            : [-0.3, -0.15, 0, 0.15, 0.3];
+        spreads.forEach((off) => {
           enemyBullets.push({
             x: boss.x,
             y: boss.y + 30,
-            vx: Math.cos(base + off) * 270,
-            vy: Math.sin(base + off) * 270,
+            vx: Math.cos(base + off) * boss.bulletSpeed,
+            vy: Math.sin(base + off) * boss.bulletSpeed,
             radius: 6,
-            damage: 15,
+            damage: boss.bulletDamage,
           });
         });
       }
