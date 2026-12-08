@@ -1182,6 +1182,12 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-initStars();
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  initStars();
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
 persistSave();
 renderStageButtons();
