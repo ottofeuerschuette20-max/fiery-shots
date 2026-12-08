@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiery Shots — Defesa da Terra</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="960" height="640"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-panel">
+          <div class="label">PILOTO: MARCOS | NÍVEL <span id="hud-level">1</span></div>
+          <div class="bar-wrap">
+            <div id="hp-bar" class="bar hp-bar"></div>
+            <span id="hp-text" class="bar-text">100 / 100</span>
+          </div>
+          <div class="xp-wrap">
+            <div id="xp-bar" class="bar xp-bar"></div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="wave-badge">ONDA <span id="hud-wave">1</span> / 5</div>
+          <div class="timer-box">TEMPO: <span id="hud-timer">02:30</span></div>
+          <div class="kills-box">NAVES: <span id="hud-kills">0</span> / 25</div>
+        </div>
+
+        <div class="hud-panel right">
+          <div class="score-box">PONTOS: <span id="hud-score">0</span> | <span class="money-text">$<span id="hud-money">0</span></span></div>
+          <div class="weapon-box">
+            <span id="hud-weapon">Blaster Pulse</span>
+            <span id="hud-ammo">18 / 18</span>
+          </div>
+          <div id="reload-indicator" class="reload-text hidden">RECARREGANDO...</div>
+        </div>
+      </div>
+
+      <!-- Boss HP Bar -->
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-name">DESTRUIDOR XENOS — CHEFE FINAL</div>
+        <div class="boss-bar-wrap">
+          <div id="boss-hp-bar" class="boss-bar"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div id="joystick-zone" class="joystick-zone">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <div class="mobile-actions">
+          <button id="btn-mobile-reload" class="mobile-btn small">RECARREGAR</button>
+          <button id="btn-mobile-weapon" class="mobile-btn small">ARMA</button>
+          <button id="btn-mobile-fire" class="mobile-btn fire">ATIRAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="overlay">
+      <div class="card">
+        <div class="tag">MISSÃO DE EMERGÊNCIA • ANO 2099</div>
+        <h1>FIERY SHOTS</h1>
+        <p class="story">
+          <strong>Marcos</strong>, um piloto profissional aposentado desde os 20 anos de idade,
+          é convocado pelo exército para uma última missão: <strong>defender a Terra</strong> contra uma
+          invasão de naves alienígenas.
+        </p>
+
+        <div class="objectives">
+          <div><strong>Objetivo:</strong> Derrote <strong>25 naves</strong> em 5 ondas e destrua o <strong>Boss</strong> antes que o tempo acabe!</div>
+          <div><strong>Bônus:</strong> Derrote as 5 ondas rapidamente para ganhar pontuação extra!</div>
+        </div>
+
+        <div class="stage-select">
+          <div class="stage-label">SELECIONE A FASE (1 A 7):</div>
+          <div id="stage-buttons" class="stage-buttons"></div>
+        </div>
+
+        <div class="controls-grid">
+          <div><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> Mover nave</div>
+          <div><kbd>Clique Esq.</kbd> Atirar</div>
+          <div><kbd>Clique Dir.</kbd> Recarregar</div>
+          <div><kbd>R</kbd> Trocar de arma</div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-start" class="btn-primary">DECOLAR AGORA</button>
+          <button id="btn-shop-start" class="btn-secondary">HANGAR / LOJA ($<span id="start-money">0</span>)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shop / Hangar Screen -->
+    <div id="shop-screen" class="overlay hidden">
+      <div class="card shop-card">
+        <div class="tag">HANGAR MILITAR • UPGRADES</div>
+        <h2>LOJA DE MARCOS</h2>
+        <div class="shop-balance">Créditos disponíveis: <strong class="money-text">$<span id="shop-money">0</span></strong></div>
+
+        <div class="shop-sections">
+          <div class="shop-col">
+            <h3>MELHORIAS DA NAVE</h3>
+            <div id="ship-upgrades" class="shop-list"></div>
+          </div>
+          <div class="shop-col">
+            <h3>ARMAS &amp; BAZUCA</h3>
+            <div id="weapon-shop" class="shop-list"></div>
+          </div>
+        </div>
+
+        <button id="btn-shop-back" class="btn-primary">VOLTAR AO MENU</button>
+      </div>
+    </div>
+
+    <!-- Game Over / Victory Screen -->
+    <div id="end-screen" class="overlay hidden">
+      <div class="card">
+        <div id="end-tag" class="tag">FIM DE JOGO</div>
+        <h1 id="end-title">MISSÃO FALHOU</h1>
+        <p id="end-reason" class="story"></p>
+
+        <div class="stats-box">
+          <div>Pontuação Final: <strong id="end-score">0</strong></div>
+          <div>Naves Derrotadas: <strong id="end-kills">0</strong></div>
+          <div>Nível Alcançado: <strong id="end-level">1</strong></div>
+          <div id="end-bonus" class="bonus-line hidden">Bônus de Rapidez: <strong id="end-bonus-val">+0</strong></div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-restart" class="btn-primary">JOGAR NOVAMENTE</button>
+          <button id="btn-shop-end" class="btn-secondary">HANGAR / LOJA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
